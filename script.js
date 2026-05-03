@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
      Revelado de Secciones con IntersectionObserver
   ===================================== */
   const sections = document.querySelectorAll('.section');
-  const revealOptions = { threshold: 0.15 };
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -48,23 +47,22 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.unobserve(entry.target);
       }
     });
-  }, revealOptions);
+  }, { threshold: 0.15 });
   sections.forEach(section => revealObserver.observe(section));
 
   /* =====================================
-     Efecto Typewriter para Habilidades
+     Efecto Typewriter
   ===================================== */
   const typedSkills = document.getElementById('typed-skills');
   const skillsArray = [
-    "Desarrollador Frontend",
-    "Desarrollador Backend",
-    "Desarrollador Full Stack"
+    'Desarrollador Full Stack',
+    'Integrador de IA',
+    'Claude Code User',
+    'Desarrollador Frontend',
+    'Desarrollador Backend'
   ];
-  let skillIndex = 0,
-      charIndex = 0;
-  const typeSpeed = 100,
-        eraseSpeed = 50,
-        delayBetween = 2000;
+  let skillIndex = 0, charIndex = 0;
+  const typeSpeed = 100, eraseSpeed = 50, delayBetween = 2000;
 
   function typeSkill() {
     if (charIndex < skillsArray[skillIndex].length) {
@@ -87,13 +85,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  if (skillsArray.length) {
-    setTimeout(typeSkill, 1000);
-  }
+  if (skillsArray.length) setTimeout(typeSkill, 1000);
 
   /* =====================================
      Efecto de Partículas (Fondo Neuronal)
-     Usando clase para encapsular la lógica
   ===================================== */
   class ParticlesEffect {
     constructor(canvas, heroSection) {
@@ -116,60 +111,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     resizeCanvas() {
-      this.canvasWidth = this.heroSection.clientWidth;
+      this.canvasWidth  = this.heroSection.clientWidth;
       this.canvasHeight = this.heroSection.clientHeight;
-      this.canvas.width = this.canvasWidth;
+      this.canvas.width  = this.canvasWidth;
       this.canvas.height = this.canvasHeight;
     }
 
     initParticles() {
       this.particles = [];
       for (let i = 0; i < this.numParticles; i++) {
-        const radius = Math.random() * 3 + 1;
-        const x = Math.random() * this.canvasWidth;
-        const y = Math.random() * this.canvasHeight;
-        const vx = (Math.random() - 0.5) * 0.8;
-        const vy = (Math.random() - 0.5) * 0.8;
-        this.particles.push({ x, y, vx, vy, radius });
+        this.particles.push({
+          x: Math.random() * this.canvasWidth,
+          y: Math.random() * this.canvasHeight,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          radius: Math.random() * 3 + 1
+        });
       }
     }
 
     updateParticles() {
-      // Evitar superposición con el área de texto
       const heroContent = document.querySelector('.hero-content');
-      const canvasRect = this.canvas.getBoundingClientRect();
-      const textRect = heroContent.getBoundingClientRect();
+      const canvasRect  = this.canvas.getBoundingClientRect();
+      const textRect    = heroContent.getBoundingClientRect();
       const textX = textRect.left - canvasRect.left;
-      const textY = textRect.top - canvasRect.top;
-      const textWidth = textRect.width;
-      const textHeight = textRect.height;
-      const textCenterX = textX + textWidth / 2;
-      const textCenterY = textY + textHeight / 2;
+      const textY = textRect.top  - canvasRect.top;
+      const textCenterX = textX + textRect.width  / 2;
+      const textCenterY = textY + textRect.height / 2;
 
       this.particles.forEach(particle => {
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        if (particle.x < 0 || particle.x > this.canvasWidth) particle.vx *= -1;
+        if (particle.x < 0 || particle.x > this.canvasWidth)  particle.vx *= -1;
         if (particle.y < 0 || particle.y > this.canvasHeight) particle.vy *= -1;
 
         if (
-          particle.x > textX &&
-          particle.x < textX + textWidth &&
-          particle.y > textY &&
-          particle.y < textY + textHeight
+          particle.x > textX && particle.x < textX + textRect.width &&
+          particle.y > textY && particle.y < textY + textRect.height
         ) {
           let dx = particle.x - textCenterX;
           let dy = particle.y - textCenterY;
           let dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          dx /= dist;
-          dy /= dist;
-          const force = 0.2;
-          particle.vx += dx * force;
-          particle.vy += dy * force;
+          particle.vx += (dx / dist) * 0.2;
+          particle.vy += (dy / dist) * 0.2;
         }
 
-        let speed = Math.sqrt(particle.vx * particle.vx + particle.vy * particle.vy);
+        const speed = Math.sqrt(particle.vx ** 2 + particle.vy ** 2);
         if (speed > this.maxSpeed) {
           particle.vx = (particle.vx / speed) * this.minSpeed;
           particle.vy = (particle.vy / speed) * this.minSpeed;
@@ -213,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     repulseParticles(clickX, clickY) {
       const repulsionRadius = 100;
-      const repulsionForce = 5;
+      const repulsionForce  = 5;
       this.particles.forEach(particle => {
         const dx = particle.x - clickX;
         const dy = particle.y - clickY;
@@ -227,21 +215,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Inicialización del efecto de partículas
   const canvas = document.getElementById('particles-canvas');
   const heroSection = document.getElementById('home');
   const particlesEffect = new ParticlesEffect(canvas, heroSection);
   particlesEffect.animate();
 
-  // Repulsión de partículas al hacer clic en el canvas
   canvas.addEventListener('click', (event) => {
     const rect = canvas.getBoundingClientRect();
-    const clickX = event.clientX - rect.left;
-    const clickY = event.clientY - rect.top;
-    particlesEffect.repulseParticles(clickX, clickY);
+    particlesEffect.repulseParticles(
+      event.clientX - rect.left,
+      event.clientY - rect.top
+    );
   });
 
-  // Toggle de Efecto de Partículas
   const toggleParticlesBtn = document.getElementById('toggleParticles');
   let particlesEnabled = true;
   toggleParticlesBtn.addEventListener('click', () => {
@@ -253,22 +239,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* =====================================
-     Infinite Photo Slider (Auto-Sliding)
+     Infinite Photo Slider (carousel JS)
   ===================================== */
   const slider = document.querySelector('.photo-slider .slides');
-  function moveSlide() {
-    const firstSlide = slider.querySelector('.slide');
-    // Calcula el ancho del slide (incluyendo el margen derecho de 20px)
-    const slideWidth = firstSlide.getBoundingClientRect().width + 20;
-    slider.style.transition = 'transform 0.5s ease';
-    slider.style.transform = `translateX(-${slideWidth}px)`;
+  if (slider) {
+    function moveSlide() {
+      const firstSlide = slider.querySelector('.slide');
+      const slideWidth  = firstSlide.getBoundingClientRect().width + 20;
+      slider.style.transition = 'transform 0.5s ease';
+      slider.style.transform  = `translateX(-${slideWidth}px)`;
 
-    slider.addEventListener('transitionend', function handler() {
-      slider.style.transition = 'none';
-      slider.appendChild(firstSlide);
-      slider.style.transform = 'translateX(0)';
-      slider.removeEventListener('transitionend', handler);
-    });
+      slider.addEventListener('transitionend', function handler() {
+        slider.style.transition = 'none';
+        slider.appendChild(firstSlide);
+        slider.style.transform = 'translateX(0)';
+        slider.removeEventListener('transitionend', handler);
+      });
+    }
+    setInterval(moveSlide, 3000);
   }
-  setInterval(moveSlide, 3000);
 });
