@@ -1,156 +1,358 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Resume of Edward Farid Mayorga Hernandez, Systems Engineer and Industrial Electronics Technologist.">
-  <meta name="keywords" content="resume, portfolio, technology, web development, systems engineering">
+  <meta name="description" content="Portafolio de Edward Farid Mayorga Hernandez, Ingeniero de Sistemas, Desarrollador Full Stack y especialista en Inteligencia Artificial.">
+  <meta name="keywords" content="portafolio, resume, desarrollo web, inteligencia artificial, Claude Code, full stack, sistemas">
   <meta name="robots" content="index, follow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Open Graph -->
-  <meta property="og:title" content="Resume - Edward Farid Mayorga Hernandez">
-  <meta property="og:description" content="Resume of Edward Farid Mayorga Hernandez, Systems Engineer and Industrial Electronics Technologist.">
-  <meta property="og:image" content="profile.jpg">
+  <meta property="og:title" content="Portafolio - Edward Farid Mayorga Hernandez">
+  <meta property="og:description" content="Ingeniero de Sistemas, Desarrollador Full Stack y especialista en IA.">
+  <meta property="og:image" content="foto-perfil.png">
   <meta property="og:type" content="website">
-  <link rel="icon" href="profile-photo.png" type="image/png">
-  <title>Resume - Edward Farid Mayorga Hernandez</title>
-  <!-- Google Fonts -->
+  <link rel="icon" href="foto-perfil.png" type="image/png">
+  <title>Portafolio - Edward Farid Mayorga Hernandez</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- "Back to Top" Button -->
-  <button id="backToTop" title="Back to Top" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></button>
 
-  <!-- Header and Navigation -->
+  <button id="backToTop" title="Volver arriba" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
+
   <header>
-    <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <nav class="navbar" role="navigation" aria-label="Navegación Principal">
       <div class="nav-container">
         <a href="#home" class="nav-logo">Edward Farid</a>
-        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu" aria-expanded="false">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú" aria-expanded="false">
           <i class="fas fa-bars"></i>
         </button>
         <ul class="nav-menu" id="nav-menu">
-          <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
-          <li class="nav-item"><a href="#education" class="nav-link">Education</a></li>
-          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="#home" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Proyectos</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">Sobre mí</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Habilidades</a></li>
+          <li class="nav-item"><a href="#experience" class="nav-link">Experiencia</a></li>
+          <li class="nav-item"><a href="#education" class="nav-link">Educación</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contacto</a></li>
         </ul>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- Hero Section -->
+
+    <!-- Hero -->
     <section id="home" class="hero-section">
       <div class="hero-overlay"></div>
       <canvas id="particles-canvas"></canvas>
-      <button id="toggleParticles" aria-label="Toggle Particle Effects"><i class="fas fa-toggle-on"></i></button>
+      <button id="toggleParticles" aria-label="Toggle partículas"><i class="fas fa-toggle-on"></i></button>
       <div class="hero-content">
-        <!-- Profile picture and introduction -->
-        <img src="profile-photo.png" alt="Portrait of Edward Farid Mayorga Hernandez" class="profile-picture">
-        <h1>I am <span style="color: var(--primary-color);">Edward Mayorga</span></h1>
-        <!-- Typewriter effect displaying skills -->
+        <img src="foto-perfil.png" alt="Foto de perfil de Edward Farid Mayorga Hernandez" class="profile-picture">
+        <h1>Soy <span class="highlight">Edward Mayorga</span></h1>
         <h2 id="typed-skills"></h2>
-        <!-- Availability text with special styling -->
-        <p class="availability">Available for work</p><br>
-        <!-- Arrow to scroll to the next section -->
-        <a href="#projects" class="down-arrow" aria-label="Go to Projects"><i class="fas fa-chevron-down"></i></a>
+        <p class="availability"><i class="fas fa-circle pulse-dot"></i> Disponible para trabajar</p>
+        <div class="hero-badges">
+          <span class="badge"><i class="fas fa-robot"></i> Claude Code</span>
+          <span class="badge"><i class="fas fa-brain"></i> Local AI Dev</span>
+          <span class="badge"><i class="fas fa-code"></i> Full Stack</span>
+        </div>
+        <a href="#projects" class="down-arrow" aria-label="Ver Proyectos"><i class="fas fa-chevron-down"></i></a>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section id="projects" class="section projects-section">
       <div class="container">
-        <h2>Featured Projects</h2>
+        <h2><span class="section-label">01.</span> Proyectos Destacados</h2>
         <div class="projects-container">
+
           <div class="project-item">
             <h3>Disedmed.com</h3>
             <div class="project-preview">
-              <iframe src="https://disedmed.com" title="Preview of Disedmed.com" loading="lazy"></iframe>
+              <iframe src="https://disedmed.com" title="Preview de Disedmed.com" loading="lazy"></iframe>
             </div>
-            <p>
-              I developed and led the creation of the technology area for Disedmed SAS, building its digital platform and improving operational efficiency.
-            </p>
-            <!-- Technologies used -->
+            <p>Desarrollé y lideré la creación del área tecnológica de Disedmed SAS, construyendo su plataforma digital y mejorando la eficiencia operacional.</p>
             <div class="tech-used">
-              <span class="html-icon" title="HTML"><i class="fab fa-html5"></i> HTML</span>
-              <span class="css-icon" title="CSS"><i class="fab fa-css3-alt"></i> CSS</span>
-              <span class="js-icon" title="JavaScript"><i class="fab fa-js"></i> JavaScript</span>
-              <span class="php-icon" title="PHP"><i class="fab fa-php"></i> PHP</span>
-              <span class="mysql-icon" title="MySQL"><i class="fas fa-database"></i> MySQL</span>
+              <span class="html-icon"><i class="fab fa-html5"></i> HTML</span>
+              <span class="css-icon"><i class="fab fa-css3-alt"></i> CSS</span>
+              <span class="js-icon"><i class="fab fa-js"></i> JavaScript</span>
+              <span class="php-icon"><i class="fab fa-php"></i> PHP</span>
+              <span class="mysql-icon"><i class="fas fa-database"></i> MySQL</span>
             </div>
-            <a href="https://disedmed.com" target="_blank" class="btn project-btn">View Project</a>
+            <a href="https://disedmed.com" target="_blank" rel="noopener noreferrer" class="btn project-btn">Ver Proyecto <i class="fas fa-external-link-alt"></i></a>
           </div>
+
           <div class="project-item">
             <h3>EasyCarsUS.com</h3>
             <div class="project-preview">
-              <iframe src="https://easycarsus.com" title="Preview of EasyCarsUS.com" loading="lazy"></iframe>
+              <iframe src="https://easycarsus.com" title="Preview de EasyCarsUS.com" loading="lazy"></iframe>
             </div>
-            <p>
-              I implemented the digital solution for EasyCarsUS, founding its technology area and creating an innovative service platform.
-            </p>
-            <!-- Technologies used -->
+            <p>Implementé la solución digital para EasyCarsUS, fundando su área tecnológica y creando una plataforma de servicios innovadora.</p>
             <div class="tech-used">
-              <span class="html-icon" title="HTML"><i class="fab fa-html5"></i> HTML</span>
-              <span class="css-icon" title="CSS"><i class="fab fa-css3-alt"></i> CSS</span>
-              <span class="js-icon" title="JavaScript"><i class="fab fa-js"></i> JavaScript</span>
-              <span class="php-icon" title="PHP"><i class="fab fa-php"></i> PHP</span>
-              <span class="mysql-icon" title="MySQL"><i class="fas fa-database"></i> MySQL</span>
+              <span class="html-icon"><i class="fab fa-html5"></i> HTML</span>
+              <span class="css-icon"><i class="fab fa-css3-alt"></i> CSS</span>
+              <span class="js-icon"><i class="fab fa-js"></i> JavaScript</span>
+              <span class="php-icon"><i class="fab fa-php"></i> PHP</span>
+              <span class="mysql-icon"><i class="fas fa-database"></i> MySQL</span>
             </div>
-            <a href="https://easycarsus.com" target="_blank" class="btn project-btn">View Project</a>
+            <a href="https://easycarsus.com" target="_blank" rel="noopener noreferrer" class="btn project-btn">Ver Proyecto <i class="fas fa-external-link-alt"></i></a>
           </div>
+
           <div class="project-item">
             <h3>Cat Game</h3>
             <div class="project-preview">
-              <iframe src="https://edwardmayorga97.github.io/catgame/" title="Preview of EasyCarsUS.com" loading="lazy"></iframe>
+              <iframe src="https://edwardmayorga97.github.io/catgame/" title="Preview de Cat Game" loading="lazy"></iframe>
             </div>
-            <p>
-              This project is a retro platform video game, in which the player controls a cat through randomly generated levels.
-              The central idea is to combine classic platform game mechanics with a modern and minimalist aesthetic, using sprites (images)
-              to represent each of the elements of the game.
-            </p>
-            <!-- Technologies used -->
+            <p>Videojuego de plataformas retro donde el jugador controla un gato a través de niveles generados aleatoriamente, combinando mecánicas clásicas con estética moderna.</p>
             <div class="tech-used">
-              <span class="html-icon" title="HTML"><i class="fab fa-html5"></i> HTML</span>
-              <span class="css-icon" title="CSS"><i class="fab fa-css3-alt"></i> CSS</span>
-              <span class="js-icon" title="JavaScript"><i class="fab fa-js"></i> JavaScript</span>
+              <span class="html-icon"><i class="fab fa-html5"></i> HTML</span>
+              <span class="css-icon"><i class="fab fa-css3-alt"></i> CSS</span>
+              <span class="js-icon"><i class="fab fa-js"></i> JavaScript</span>
             </div>
-            <a href="https://edwardmayorga97.github.io/catgame/" target="_blank" class="btn project-btn">View Project</a>
+            <a href="https://edwardmayorga97.github.io/catgame/" target="_blank" rel="noopener noreferrer" class="btn project-btn">Ver Proyecto <i class="fas fa-external-link-alt"></i></a>
           </div>
+
         </div>
       </div>
-      <!-- Down Arrow to Next Section -->
-      <a href="#about" class="down-arrow" aria-label="Go to About Me">
-        <i class="fas fa-chevron-down"></i>
-      </a>
+      <a href="#about" class="down-arrow" aria-label="Ir a Sobre mí"><i class="fas fa-chevron-down"></i></a>
     </section>
 
-    <!-- About Me Section -->
+    <!-- About -->
     <section id="about" class="section about-section">
       <div class="container">
-        <h2>About Me</h2>
+        <h2><span class="section-label">02.</span> Sobre Mí</h2>
         <p>
-          I am a technology enthusiast with extensive experience in web development and systems. I have worked as a developer in companies that initially did not have a technology area – I started them! My background as an Industrial Electronics Technologist, Systems Engineer, and Accounting Technician allows me to approach projects with a comprehensive vision, combining technical aspects with a strong accounting foundation.
+          Soy un apasionado de la tecnología con amplia experiencia en desarrollo web y sistemas. He trabajado como desarrollador en empresas que inicialmente no contaban con un área tecnológica — ¡las fundé yo! Mi perfil como Tecnólogo en Electrónica Industrial, Ingeniero de Sistemas y Técnico Contable me permite abordar proyectos con una visión integral, combinando lo técnico con una sólida base administrativa.
         </p>
-        <!-- Subtle and futuristic photo slider -->
+        <p>
+          Actualmente integro <strong class="ai-highlight">Inteligencia Artificial</strong> en mi flujo de trabajo de forma profesional: utilizo <strong class="ai-highlight">Claude Code</strong> como asistente principal de desarrollo y tengo experiencia desarrollando y ejecutando <strong class="ai-highlight">modelos de IA local</strong>, lo que potencia significativamente mi productividad y la calidad de mis proyectos.
+        </p>
+        <div class="ai-tools-row">
+          <span class="ai-tool-badge"><i class="fas fa-robot"></i> Claude Code (Anthropic)</span>
+          <span class="ai-tool-badge"><i class="fas fa-server"></i> AI Local (Ollama / LM Studio)</span>
+          <span class="ai-tool-badge"><i class="fas fa-bolt"></i> Prompt Engineering</span>
+        </div>
         <div class="photo-slider">
           <div class="slides">
-            <div class="slide"><img src="photo1.png" alt="Photo 1"></div>
-            <div class="slide"><img src="photo2.png" alt="Photo 2"></div>
-            <div class="slide"><img src="photo3.png" alt="Photo 3"></div>
+            <div class="slide"><img src="foto1.png" alt="Foto 1 de Edward"></div>
+            <div class="slide"><img src="foto2.png" alt="Foto 2 de Edward"></div>
+            <div class="slide"><img src="foto3.png" alt="Foto 3 de Edward"></div>
+            <div class="slide"><img src="foto4.png" alt="Foto 4 de Edward"></div>
+            <div class="slide"><img src="foto5.png" alt="Foto 5 de Edward"></div>
+            <div class="slide"><img src="foto6.png" alt="Foto 6 de Edward"></div>
           </div>
         </div>
       </div>
-      <!-- Down Arrow to Next Section -->
-      <a href="#skills" class="down-arrow" aria-label="Go to Skills">
-        <i class="fas fa-chevron-down"></i>
-      </a>
+      <a href="#skills" class="down-arrow" aria-label="Ir a Habilidades"><i class="fas fa-chevron-down"></i></a>
     </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <h2><span class="section-label">03.</span> Habilidades</h2>
+
+        <div class="skills-group">
+          <h3><i class="fas fa-robot"></i> Inteligencia Artificial</h3>
+          <div class="skills-container">
+            <div class="skill-item ai-skill">
+              <i class="fas fa-robot tech-icon ai-icon"></i>
+              <h4>Claude Code</h4>
+            </div>
+            <div class="skill-item ai-skill">
+              <i class="fas fa-brain tech-icon ai-icon"></i>
+              <h4>Local AI Dev</h4>
+            </div>
+            <div class="skill-item ai-skill">
+              <i class="fas fa-comments tech-icon ai-icon"></i>
+              <h4>Prompt Engineering</h4>
+            </div>
+            <div class="skill-item ai-skill">
+              <i class="fas fa-bolt tech-icon ai-icon"></i>
+              <h4>AI Productivity</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+          <div class="skills-container">
+            <div class="skill-item">
+              <i class="fab fa-html5 tech-icon html-icon"></i>
+              <h4>HTML5</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fab fa-css3-alt tech-icon css-icon"></i>
+              <h4>CSS3</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fab fa-js tech-icon js-icon"></i>
+              <h4>JavaScript</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <h3><i class="fas fa-server"></i> Backend &amp; Base de Datos</h3>
+          <div class="skills-container">
+            <div class="skill-item">
+              <i class="fab fa-php tech-icon php-icon"></i>
+              <h4>PHP</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-database tech-icon mysql-icon"></i>
+              <h4>MySQL</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group">
+          <h3><i class="fas fa-tools"></i> Herramientas</h3>
+          <div class="skills-container">
+            <div class="skill-item">
+              <i class="fab fa-git-alt tech-icon git-icon"></i>
+              <h4>Git</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fab fa-github tech-icon github-icon"></i>
+              <h4>GitHub</h4>
+            </div>
+            <div class="skill-item">
+              <span class="photoshop-icon">Ps</span>
+              <h4>Photoshop</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-terminal tech-icon terminal-icon"></i>
+              <h4>CLI / Terminal</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-group blandas">
+          <h3><i class="fas fa-star"></i> Habilidades Blandas</h3>
+          <div class="skills-container">
+            <div class="skill-item">
+              <i class="fas fa-lightbulb tech-icon soft-icon"></i>
+              <h4>Resolución de Problemas</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-users tech-icon soft-icon"></i>
+              <h4>Trabajo en Equipo</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-rocket tech-icon soft-icon"></i>
+              <h4>Autonomía</h4>
+            </div>
+            <div class="skill-item">
+              <i class="fas fa-sync-alt tech-icon soft-icon"></i>
+              <h4>Adaptabilidad</h4>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <a href="#experience" class="down-arrow" aria-label="Ir a Experiencia"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <h2><span class="section-label">04.</span> Experiencia</h2>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <h3>Líder de Tecnología — Disedmed SAS</h3>
+            <p class="timeline-date"><i class="fas fa-calendar-alt"></i> 2022 – Presente</p>
+            <p>Fundé y lideré el área tecnológica de la empresa. Desarrollé la plataforma digital, implementé sistemas de gestión interna y optimicé procesos operativos mediante automatización e IA.</p>
+            <div class="tech-used">
+              <span class="html-icon"><i class="fab fa-html5"></i> HTML</span>
+              <span class="css-icon"><i class="fab fa-css3-alt"></i> CSS</span>
+              <span class="js-icon"><i class="fab fa-js"></i> JS</span>
+              <span class="php-icon"><i class="fab fa-php"></i> PHP</span>
+              <span class="mysql-icon"><i class="fas fa-database"></i> MySQL</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Desarrollador &amp; Fundador de TI — EasyCarsUS</h3>
+            <p class="timeline-date"><i class="fas fa-calendar-alt"></i> 2021 – Presente</p>
+            <p>Implementé la solución digital completa para EasyCarsUS, creando desde cero su área tecnológica, diseñando y desarrollando la plataforma de servicios.</p>
+            <div class="tech-used">
+              <span class="html-icon"><i class="fab fa-html5"></i> HTML</span>
+              <span class="css-icon"><i class="fab fa-css3-alt"></i> CSS</span>
+              <span class="js-icon"><i class="fab fa-js"></i> JS</span>
+              <span class="php-icon"><i class="fab fa-php"></i> PHP</span>
+              <span class="mysql-icon"><i class="fas fa-database"></i> MySQL</span>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <h3>Desarrollador Full Stack Freelance</h3>
+            <p class="timeline-date"><i class="fas fa-calendar-alt"></i> 2019 – Presente</p>
+            <p>Desarrollo de proyectos web a medida para múltiples clientes. Integro <strong>Claude Code</strong> y modelos de lenguaje locales para acelerar el desarrollo y mejorar la calidad del código.</p>
+            <div class="tech-used">
+              <span class="ai-badge-inline"><i class="fas fa-robot"></i> Claude Code</span>
+              <span class="ai-badge-inline"><i class="fas fa-brain"></i> Local AI</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <a href="#education" class="down-arrow" aria-label="Ir a Educación"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section education-section">
+      <div class="container">
+        <h2><span class="section-label">05.</span> Educación</h2>
+        <div class="education-list">
+
+          <div class="education-item">
+            <h3><i class="fas fa-graduation-cap"></i> Ingeniería de Sistemas</h3>
+            <p class="education-date"><i class="fas fa-calendar-alt"></i> Graduado</p>
+            <p>Formación integral en arquitectura de software, bases de datos, redes y gestión de proyectos tecnológicos.</p>
+          </div>
+
+          <div class="education-item">
+            <h3><i class="fas fa-microchip"></i> Tecnólogo en Electrónica Industrial</h3>
+            <p class="education-date"><i class="fas fa-calendar-alt"></i> Graduado</p>
+            <p>Fundamentos en electrónica, automatización e instrumentación industrial.</p>
+          </div>
+
+          <div class="education-item">
+            <h3><i class="fas fa-calculator"></i> Técnico Contable</h3>
+            <p class="education-date"><i class="fas fa-calendar-alt"></i> Graduado</p>
+            <p>Formación en contabilidad y finanzas empresariales, complementando el perfil técnico con visión administrativa.</p>
+          </div>
+
+          <div class="education-item ai-education">
+            <h3><i class="fas fa-robot"></i> IA Aplicada al Desarrollo de Software</h3>
+            <p class="education-date"><i class="fas fa-calendar-alt"></i> Aprendizaje continuo — 2023 – Presente</p>
+            <p>Especialización en el uso profesional de modelos de lenguaje, Claude Code, desarrollo de IA local con Ollama/LM Studio y Prompt Engineering avanzado para potenciar la productividad como desarrollador.</p>
+          </div>
+
+        </div>
+      </div>
+      <a href="#contact" class="down-arrow" aria-label="Ir a Contacto"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <h2><span class="section-label">06.</span> Contacto</h2>
+        <p>¿Tienes un proyecto en mente o quieres hablar de tecnología e IA? Escríbeme.</p>
+        <div class="social-links">
+          <a href="https://github.com/EdwardMayorga97" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer>
+    <p>Desarrollado con <i class="fas fa-heart" style="color:#e25555"></i> y <i class="fas fa-robot" style="color:#4dabf7"></i> por <strong>Edward Farid Mayorga</strong> &mdash; &copy; 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
